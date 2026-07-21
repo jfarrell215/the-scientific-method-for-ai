@@ -1,0 +1,10 @@
+schema_version,outcome_id,event_id,actual_value,outcome_timestamp,metadata
+1.0,soccer-outcome-001,soccer-001,over,2026-02-01T20:00:00Z,"{""synthetic"":true}"
+1.0,soccer-outcome-002,soccer-002,under,2026-02-01T20:05:00Z,"{""synthetic"":true}"
+1.0,soccer-outcome-003,soccer-003,over,2026-02-01T20:10:00Z,"{""synthetic"":true}"
+1.0,soccer-outcome-004,soccer-004,under,2026-02-01T20:15:00Z,"{""synthetic"":true}"
+1.0,soccer-outcome-005,soccer-005,over,2026-02-01T20:20:00Z,"{""synthetic"":true}"
+1.0,soccer-outcome-006,soccer-006,under,2026-02-01T20:25:00Z,"{""synthetic"":true}"
+1.0,soccer-outcome-007,soccer-007,under,2026-02-01T20:30:00Z,"{""synthetic"":true}"
+1.0,soccer-outcome-008,soccer-008,over,2026-02-01T20:35:00Z,"{""synthetic"":true}"
+1.0,soccer-outcome-009,soccer-009,under,2026-02-01T20:40:00Z,"{""synthetic"":true,""note"":""orphan demonstration""}"

@@ -1,0 +1,13 @@
+schema_version,outcome_id,event_id,actual_value,outcome_timestamp,metadata
+1.0,delivery-outcome-001,delivery-001,true,2026-01-01T18:00:00Z,"{""synthetic"":true}"
+1.0,delivery-outcome-002,delivery-002,false,2026-01-01T18:05:00Z,"{""synthetic"":true}"
+1.0,delivery-outcome-003,delivery-003,true,2026-01-01T18:10:00Z,"{""synthetic"":true}"
+1.0,delivery-outcome-004,delivery-004,false,2026-01-01T18:15:00Z,"{""synthetic"":true}"
+1.0,delivery-outcome-005,delivery-005,false,2026-01-01T18:20:00Z,"{""synthetic"":true}"
+1.0,delivery-outcome-006,delivery-006,true,2026-01-01T18:25:00Z,"{""synthetic"":true}"
+1.0,delivery-outcome-007,delivery-007,false,2026-01-01T18:30:00Z,"{""synthetic"":true}"
+1.0,delivery-outcome-008,delivery-008,true,2026-01-01T18:35:00Z,"{""synthetic"":true}"
+1.0,delivery-outcome-009,delivery-009,false,2026-01-01T18:40:00Z,"{""synthetic"":true}"
+1.0,delivery-outcome-010,delivery-010,true,2026-01-01T18:45:00Z,"{""synthetic"":true}"
+1.0,delivery-outcome-011,delivery-011,false,2026-01-01T18:50:00Z,"{""synthetic"":true}"
+1.0,delivery-outcome-012,delivery-012,true,2026-01-01T18:55:00Z,"{""synthetic"":true}"

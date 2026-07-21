@@ -1,0 +1,92 @@
+[
+  {
+    "schema_version": "1.0",
+    "context_id": "context-delivery-v1",
+    "model_name": "delivery_delay_model",
+    "model_version": "v1",
+    "prediction_target": "whether a synthetic delivery will be late",
+    "model_description": "A documented synthetic binary classifier context; this description does not prove black-box internals.",
+    "input_features": [
+      "distance_km",
+      "route_category",
+      "scheduled_departure_hour"
+    ],
+    "feature_descriptions": {
+      "distance_km": "Planned route distance in kilometers.",
+      "route_category": "Synthetic urban, suburban, or rural route category.",
+      "scheduled_departure_hour": "Scheduled local departure hour."
+    },
+    "version_changes": [],
+    "known_constraints": [
+      "Predictions are binary late-delivery classifications.",
+      "Route and schedule definitions remain fixed across the comparison."
+    ],
+    "known_data_limitations": [
+      "Rural routes have limited labeled outcomes.",
+      "Traffic conditions are not represented in version v1."
+    ],
+    "prohibited_inputs": [
+      "customer identity",
+      "driver identity"
+    ],
+    "developer_hypothesis": "Distance and route category provide a useful baseline but may miss delay variation associated with traffic conditions.",
+    "created_at": "2026-01-01T09:00:00Z",
+    "rules": {
+      "rural_traffic_coverage": "Require labeled rural-route coverage in each controlled evaluation window."
+    },
+    "thresholds": {
+      "traffic_quality_minimum": 0.6
+    },
+    "components": {
+      "classification_engine": "Documented synthetic binary classification component."
+    },
+    "metadata": {}
+  },
+  {
+    "schema_version": "1.0",
+    "context_id": "context-delivery-v2",
+    "model_name": "delivery_delay_model",
+    "model_version": "v2",
+    "prediction_target": "whether a synthetic delivery will be late",
+    "model_description": "The documented v1 context plus one supplied traffic-condition feature; this description does not prove black-box internals.",
+    "input_features": [
+      "distance_km",
+      "route_category",
+      "scheduled_departure_hour",
+      "traffic_condition"
+    ],
+    "feature_descriptions": {
+      "distance_km": "Planned route distance in kilometers.",
+      "route_category": "Synthetic urban, suburban, or rural route category.",
+      "scheduled_departure_hour": "Scheduled local departure hour.",
+      "traffic_condition": "Synthetic categorical traffic condition available at prediction time."
+    },
+    "version_changes": [
+      "feature:traffic_condition"
+    ],
+    "known_constraints": [
+      "Predictions are binary late-delivery classifications.",
+      "Route and schedule definitions remain fixed across the comparison."
+    ],
+    "known_data_limitations": [
+      "Rural traffic coverage remains limited.",
+      "Traffic-condition quality varies by synthetic source."
+    ],
+    "prohibited_inputs": [
+      "customer identity",
+      "driver identity"
+    ],
+    "developer_hypothesis": "Adding traffic condition may improve delay classification while rural coverage remains a separate unresolved limitation.",
+    "created_at": "2026-01-01T09:30:00Z",
+    "rules": {
+      "rural_traffic_coverage": "Require labeled rural-route coverage in each controlled evaluation window."
+    },
+    "thresholds": {
+      "traffic_quality_minimum": 0.6
+    },
+    "components": {
+      "classification_engine": "Documented synthetic binary classification component."
+    },
+    "metadata": {}
+  }
+]

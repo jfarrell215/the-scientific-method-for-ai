@@ -1,0 +1,92 @@
+[
+  {
+    "schema_version": "1.0",
+    "context_id": "context-soccer-v1",
+    "model_name": "soccer_total_model",
+    "model_version": "v1",
+    "prediction_target": "synthetic over or under event-total classification",
+    "model_description": "A documented synthetic classification context using form inputs; it does not prove black-box internals.",
+    "input_features": [
+      "form_index",
+      "recent_scoring_rate",
+      "venue_category"
+    ],
+    "feature_descriptions": {
+      "form_index": "Synthetic normalized recent-form indicator.",
+      "recent_scoring_rate": "Synthetic recent scoring rate known before the event.",
+      "venue_category": "Synthetic venue category known before the event."
+    },
+    "version_changes": [],
+    "known_constraints": [
+      "The target is a synthetic over or under classification.",
+      "The total definition remains fixed across versions."
+    ],
+    "known_data_limitations": [
+      "The demonstration sample is intentionally small.",
+      "Version v1 does not represent lineup availability."
+    ],
+    "prohibited_inputs": [
+      "participant identity",
+      "private medical information"
+    ],
+    "developer_hypothesis": "Form inputs provide a baseline, while documented lineup availability may add useful pre-event context.",
+    "created_at": "2026-01-02T09:00:00Z",
+    "rules": {
+      "outcome_collection_window": "Collect authoritative synthetic outcomes within the documented evaluation window."
+    },
+    "thresholds": {
+      "lineup_data_completeness": 0.8
+    },
+    "components": {
+      "total_classifier": "Documented synthetic event-total classification component."
+    },
+    "metadata": {}
+  },
+  {
+    "schema_version": "1.0",
+    "context_id": "context-soccer-v2",
+    "model_name": "soccer_total_model",
+    "model_version": "v2",
+    "prediction_target": "synthetic over or under event-total classification",
+    "model_description": "The documented v1 context plus one supplied lineup-availability feature; it does not prove black-box internals.",
+    "input_features": [
+      "form_index",
+      "lineup_availability",
+      "recent_scoring_rate",
+      "venue_category"
+    ],
+    "feature_descriptions": {
+      "form_index": "Synthetic normalized recent-form indicator.",
+      "lineup_availability": "Synthetic categorical availability summary known before the event.",
+      "recent_scoring_rate": "Synthetic recent scoring rate known before the event.",
+      "venue_category": "Synthetic venue category known before the event."
+    },
+    "version_changes": [
+      "feature:lineup_availability"
+    ],
+    "known_constraints": [
+      "The target is a synthetic over or under classification.",
+      "The total definition remains fixed across versions."
+    ],
+    "known_data_limitations": [
+      "Lineup availability may be incomplete before some synthetic events.",
+      "The demonstration sample is intentionally small."
+    ],
+    "prohibited_inputs": [
+      "participant identity",
+      "private medical information"
+    ],
+    "developer_hypothesis": "Adding lineup availability may improve classification, but completeness should be tested separately.",
+    "created_at": "2026-01-02T09:30:00Z",
+    "rules": {
+      "outcome_collection_window": "Collect authoritative synthetic outcomes within the documented evaluation window."
+    },
+    "thresholds": {
+      "lineup_data_completeness": 0.8
+    },
+    "components": {
+      "total_classifier": "Documented synthetic event-total classification component."
+    },
+    "metadata": {}
+  }
+]

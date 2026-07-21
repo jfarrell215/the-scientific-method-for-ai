@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "change_id": "change-soccer-v1-v2",
+  "model_name": "soccer_total_model",
+  "baseline_version": "v1",
+  "candidate_version": "v2",
+  "objective": "Measure whether documented lineup context improves classification on shared synthetic events.",
+  "hypothesis": "Adding only lineup_availability will improve shared-event accuracy while form, scoring rate, venue, and total definitions remain fixed.",
+  "variables_changed": [
+    "feature:lineup_availability"
+  ],
+  "variables_held_constant": [
+    "feature:form_index",
+    "feature:recent_scoring_rate",
+    "feature:venue_category",
+    "rule:outcome_collection_window"
+  ],
+  "implementation_summary": "Documented version v2 adds lineup_availability; the supplied context identifies no other intended model-input change.",
+  "expected_effect": "Higher shared-event accuracy without assuming causation or statistical significance.",
+  "risks": [
+    "The synthetic sample is small.",
+    "Lineup data may be incomplete before some events."
+  ],
+  "success_criteria": [
+    {
+      "criterion_id": "shared-accuracy-target",
+      "metric_name": "accuracy",
+      "operator": "gte",
+      "target_value": 0.7,
+      "evaluation_scope": "shared_events",
+      "prediction_target": "synthetic over or under event-total classification",
+      "improvement_direction": "increase"
+    }
+  ],
+  "created_at": "2026-01-02T10:00:00Z",
+  "editorial_only_changes": [
+    "model_description"
+  ],
+  "context_text_changes": [
+    {
+      "field_name": "known_data_limitations",
+      "change_type": "added",
+      "value": "Lineup availability may be incomplete before some synthetic events.",
+      "classification": "experimental_condition_affecting"
+    },
+    {
+      "field_name": "known_data_limitations",
+      "change_type": "removed",
+      "value": "Version v1 does not represent lineup availability.",
+      "classification": "experimental_condition_affecting"
+    }
+  ],
+  "experiment_candidates": [
+    {
+      "candidate_id": "candidate-soccer-lineup-completeness",
+      "variable_id": "threshold:lineup_data_completeness",
+      "variable_kind": "threshold",
+      "hypothesis": "Raising the documented lineup-completeness threshold may show whether incomplete synthetic availability inputs affect shared-event accuracy.",
+      "evidence_refs": [
+        {
+          "source_type": "experiment",
+          "source_id": "experiment-soccer-v0-v1",
+          "relationship": "supports_held_constant",
+          "related_variable_id": "feature:form_index"
+        },
+        {
+          "source_type": "model_context",
+          "source_id": "context-soccer-v2",
+          "relationship": "documents_candidate_limitation",
+          "related_variable_id": "threshold:lineup_data_completeness"
+        },
+        {
+          "source_type": "version_change",
+          "source_id": "change-soccer-v1-v2",
+          "relationship": "addresses_current_change",
+          "related_variable_id": "feature:lineup_availability"
+        }
+      ],
+      "limitation_refs": [
+        "Lineup availability may be incomplete before some synthetic events."
+      ],
+      "variables_to_hold_constant": [
+        "component:total_classifier",
+        "feature:form_index",
+        "feature:lineup_availability",
+        "feature:recent_scoring_rate",
+        "feature:venue_category",
+        "rule:outcome_collection_window"
+      ],
+      "prediction_target": "synthetic over or under event-total classification",
+      "target_metric": "accuracy",
+      "success_direction": "increase",
+      "target_value": 0.72,
+      "minimum_change": 0.02,
+      "risk": "A stricter completeness threshold may reduce shared-event coverage.",
+      "priority": 100,
+      "permitted": true
+    }
+  ],
+  "metadata": {
+    "developer_constraints": [
+      "Keep the synthetic total definition fixed.",
+      "Use only pre-event synthetic or explicitly approved inputs."
+    ],
+    "permitted_experiment_scope": [
+      "threshold:lineup_data_completeness"
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "change_id": "change-delivery-v1-v2",
+  "model_name": "delivery_delay_model",
+  "baseline_version": "v1",
+  "candidate_version": "v2",
+  "objective": "Measure whether documented traffic context improves late-delivery classification on shared synthetic events.",
+  "hypothesis": "Adding only traffic_condition will improve shared-event accuracy while distance, route category, and schedule remain fixed.",
+  "variables_changed": [
+    "feature:traffic_condition"
+  ],
+  "variables_held_constant": [
+    "feature:distance_km",
+    "feature:route_category",
+    "feature:scheduled_departure_hour"
+  ],
+  "implementation_summary": "Documented version v2 adds traffic_condition; the supplied context identifies no other intended model-input change.",
+  "expected_effect": "Higher shared-event accuracy without assuming causation or statistical significance.",
+  "risks": [
+    "Rural coverage may remain too limited for segment conclusions.",
+    "Synthetic traffic-condition quality may vary."
+  ],
+  "success_criteria": [
+    {
+      "criterion_id": "shared-accuracy-target",
+      "metric_name": "accuracy",
+      "operator": "gte",
+      "target_value": 0.75,
+      "evaluation_scope": "shared_events",
+      "prediction_target": "whether a synthetic delivery will be late",
+      "improvement_direction": "increase"
+    }
+  ],
+  "created_at": "2026-01-01T10:00:00Z",
+  "editorial_only_changes": [
+    "model_description"
+  ],
+  "context_text_changes": [
+    {
+      "field_name": "known_data_limitations",
+      "change_type": "added",
+      "value": "Rural traffic coverage remains limited.",
+      "classification": "experimental_condition_affecting"
+    },
+    {
+      "field_name": "known_data_limitations",
+      "change_type": "added",
+      "value": "Traffic-condition quality varies by synthetic source.",
+      "classification": "experimental_condition_affecting"
+    },
+    {
+      "field_name": "known_data_limitations",
+      "change_type": "removed",
+      "value": "Rural routes have limited labeled outcomes.",
+      "classification": "experimental_condition_affecting"
+    },
+    {
+      "field_name": "known_data_limitations",
+      "change_type": "removed",
+      "value": "Traffic conditions are not represented in version v1.",
+      "classification": "experimental_condition_affecting"
+    }
+  ],
+  "experiment_candidates": [
+    {
+      "candidate_id": "candidate-delivery-traffic-quality",
+      "variable_id": "threshold:traffic_quality_minimum",
+      "variable_kind": "threshold",
+      "hypothesis": "Raising the documented traffic-quality threshold may show whether lower-quality synthetic traffic inputs account for unstable candidate coverage.",
+      "evidence_refs": [
+        {
+          "source_type": "experiment",
+          "source_id": "experiment-delivery-v0-v1",
+          "relationship": "supports_held_constant",
+          "related_variable_id": "feature:route_category"
+        },
+        {
+          "source_type": "model_context",
+          "source_id": "context-delivery-v2",
+          "relationship": "documents_candidate_limitation",
+          "related_variable_id": "threshold:traffic_quality_minimum"
+        },
+        {
+          "source_type": "version_change",
+          "source_id": "change-delivery-v1-v2",
+          "relationship": "addresses_current_change",
+          "related_variable_id": "feature:traffic_condition"
+        }
+      ],
+      "limitation_refs": [
+        "Traffic-condition quality varies by synthetic source."
+      ],
+      "variables_to_hold_constant": [
+        "component:classification_engine",
+        "feature:distance_km",
+        "feature:route_category",
+        "feature:scheduled_departure_hour",
+        "feature:traffic_condition",
+        "rule:rural_traffic_coverage"
+      ],
+      "prediction_target": "whether a synthetic delivery will be late",
+      "target_metric": "accuracy",
+      "success_direction": "increase",
+      "target_value": 0.8,
+      "minimum_change": 0.02,
+      "risk": "A stricter quality threshold may reduce shared-event coverage.",
+      "priority": 100,
+      "permitted": true
+    },
+    {
+      "candidate_id": "candidate-delivery-rural-coverage",
+      "variable_id": "rule:rural_traffic_coverage",
+      "variable_kind": "rule",
+      "hypothesis": "Changing only the documented rural-coverage rule may reveal whether limited rural evidence changes shared-event accuracy.",
+      "evidence_refs": [
+        {
+          "source_type": "model_context",
+          "source_id": "context-delivery-v2",
+          "relationship": "documents_candidate_limitation",
+          "related_variable_id": "rule:rural_traffic_coverage"
+        },
+        {
+          "source_type": "version_change",
+          "source_id": "change-delivery-v1-v2",
+          "relationship": "addresses_current_change",
+          "related_variable_id": "feature:traffic_condition"
+        }
+      ],
+      "limitation_refs": [
+        "Rural traffic coverage remains limited."
+      ],
+      "variables_to_hold_constant": [
+        "component:classification_engine",
+        "feature:distance_km",
+        "feature:route_category",
+        "feature:scheduled_departure_hour",
+        "feature:traffic_condition",
+        "threshold:traffic_quality_minimum"
+      ],
+      "prediction_target": "whether a synthetic delivery will be late",
+      "target_metric": "accuracy",
+      "success_direction": "increase",
+      "target_value": 0.8,
+      "minimum_change": 0.02,
+      "risk": "Rural coverage may remain too small for a stable comparison.",
+      "priority": 90,
+      "permitted": true
+    }
+  ],
+  "metadata": {
+    "developer_constraints": [
+      "Keep route categorization fixed during the next test.",
+      "Use only synthetic or explicitly approved data."
+    ],
+    "permitted_experiment_scope": [
+      "rule:rural_traffic_coverage",
+      "threshold:traffic_quality_minimum"
+    ]
+  }
+}
